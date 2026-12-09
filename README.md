@@ -78,7 +78,7 @@ CineShelf separates server state from client state.
 2. Navigate into the project:
 
    ```bash
-   cd reelvault
+   cd cine-shelf
    ```
 
 3. Install dependencies:
