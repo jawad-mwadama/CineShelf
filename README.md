@@ -1,75 +1,125 @@
-# React + TypeScript + Vite
+# CineShelf 🎬
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie discovery and personal watchlist application built with React and TypeScript.
 
-Currently, two official plugins are available:
+CineShelf allows users to discover movies, search for titles, explore movie details, and maintain a personal watchlist of movies they intend to watch.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application integrates with The Movie Database (TMDB) API to retrieve movie information and uses TanStack Query and Redux Toolkit to manage server state and client state respectively.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Movie Discovery
 
-## Expanding the ESLint configuration
+- Browse popular and trending movies.
+- Search for movies by title.
+- View detailed movie information.
+- Discover related and recommended movies.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Personal Watchlist
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Add movies to a personal watchlist.
+- Remove movies from the watchlist.
+- View saved movies.
+- Persist watchlist data across browser sessions.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Search & Data Management
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Debounced search input.
+- Server-state caching with TanStack Query.
+- Conditional and dependent queries.
+- Efficient API request management.
+- Loading, error and empty states.
 
-```
+## 🛠️ Tech Stack
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Technology     | Purpose                 |
+| -------------- | ----------------------- |
+| React          | UI development          |
+| TypeScript     | Static type checking    |
+| Tailwind CSS   | Styling                 |
+| shadcn/ui      | UI components           |
+| TanStack Query | Server-state management |
+| Redux Toolkit  | Client-state management |
+| React Router   | Client-side routing     |
+| TMDB API       | Movie data              |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🏗️ Application Architecture
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+CineShelf separates server state from client state.
 
-```
+**TanStack Query**
+
+- Handles movie data fetched from TMDB.
+- Manages caching and background refetching.
+- Handles asynchronous server requests.
+
+**Redux Toolkit**
+
+- Manages the user's watchlist.
+- Stores saved movie identifiers.
+- Provides centralized client-state management.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- TMDB API access
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/jawad-mwadama/CineShelf
+   ```
+
+2. Navigate into the project:
+
+   ```bash
+   cd reelvault
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure environment variables.
+
+   Create a `.env` file in the project root:
+
+   ```env
+   VITE_TMDB_API_KEY=your_api_key
+   ```
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## 🔑 API Integration
+
+Movie information is provided by the [TMDB API](https://developer.themoviedb.org/docs).
+
+CineShelf uses TMDB to retrieve movie listings, search results, movie details and recommendations.
+
+## 📌 Project Status
+
+Currently in development.
+
+Planned improvements:
+
+- Advanced movie filtering and sorting.
+- Improved search experience.
+- Additional recommendation features.
+- User authentication and cloud-synced watchlists.
+
+## 📄 Credits
+
+Movie data and images provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
