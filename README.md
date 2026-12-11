@@ -13,7 +13,6 @@ The application integrates with The Movie Database (TMDB) API to retrieve movie 
 - Browse popular and trending movies.
 - Search for movies by title.
 - View detailed movie information.
-- Discover related and recommended movies.
 
 ### Personal Watchlist
 
