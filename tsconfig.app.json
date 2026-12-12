@@ -25,5 +25,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "@/lib/ui"]
+  "include": ["src", "@/lib/ui", "@/components/lib"]
 }
