@@ -2,7 +2,7 @@ import Navbar from "./components/Navbar/Navbar";
 
 export default function App() {
   return (
-    <section className="bg-white/40 px-5 py-4">
+    <section className="h-screen overflow-hidden bg-zinc-950 text-white">
       <Navbar />
     </section>
   );
