@@ -4,7 +4,7 @@ A movie discovery and personal watchlist application built with React and TypeSc
 
 CineShelf allows users to discover movies, search for titles, explore movie details, and maintain a personal watchlist of movies they intend to watch.
 
-The application integrates with The Movie Database (TMDB) API to retrieve movie information and uses TanStack Query and Redux Toolkit to manage server state and client state respectively.
+The application integrates with The Movie Database (OMDB) API to retrieve movie information and uses TanStack Query and Redux Toolkit to manage server state and client state respectively.
 
 ## ✨ Features
 
@@ -40,7 +40,7 @@ The application integrates with The Movie Database (TMDB) API to retrieve movie 
 | TanStack Query | Server-state management |
 | Redux Toolkit  | Client-state management |
 | React Router   | Client-side routing     |
-| TMDB API       | Movie data              |
+| OMDB API       | Movie data              |
 
 ## 🏗️ Application Architecture
 
@@ -102,7 +102,7 @@ CineShelf separates server state from client state.
 
 ## 🔑 API Integration
 
-Movie information is provided by the [TMDB API](https://developer.themoviedb.org/docs).
+Movie information is provided by the [OMDB API](https://www.omdbapi.com/).
 
 CineShelf uses TMDB to retrieve movie listings, search results, movie details and recommendations.
 
@@ -119,6 +119,6 @@ Planned improvements:
 
 ## 📄 Credits
 
-Movie data and images provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+Movie data and images provided by [(OMDB)](https://www.omdbapi.com/).
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+This product uses the TMDB API but is not endorsed or certified by OMDB.
