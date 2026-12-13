@@ -6,9 +6,12 @@ export default function App() {
 
   const getTitles = async () => {
     const res = await fetch(apiUrl);
+    if (!res.ok) {
+      throw new Error("Failed to fetch movies");
+    }
     return await res.json();
   };
-  const queryClient = useQueryClient();
+  // const queryClient = useQueryClient();
 
   const { data } = useQuery({ queryKey: ["Title"], queryFn: getTitles });
   return (

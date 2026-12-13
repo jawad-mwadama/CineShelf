@@ -64,7 +64,7 @@ CineShelf separates server state from client state.
 
 - Node.js
 - npm
-- TMDB API access
+- OMDB API access
 
 ### Installation
 
@@ -91,7 +91,7 @@ CineShelf separates server state from client state.
    Create a `.env` file in the project root:
 
    ```env
-   VITE_TMDB_API_KEY=your_api_key
+   VITE_OMDB_API_KEY=your_api_key
    ```
 
 5. Start the development server:
@@ -121,4 +121,4 @@ Planned improvements:
 
 Movie data and images provided by [(OMDB)](https://www.omdbapi.com/).
 
-This product uses the TMDB API but is not endorsed or certified by OMDB.
+This product uses the OMDB API but is not endorsed or certified by OMDB.
