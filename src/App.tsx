@@ -110,7 +110,7 @@ export default function App() {
     <section className="min-h-screen bg-zinc-950 text-white">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl space-y-8 p-6">
+      <main className="max-w-8xl space-y-8 p-6">
         {!API_KEY && (
           <div className="rounded-lg border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
             <code>VITE_OMDB_API_KEY</code> is missing. Add it to your{" "}
@@ -179,7 +179,7 @@ export default function App() {
         )}
 
         {movies && (
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
             {movies.map((movie) => {
               const isSelected = movie.imdbID === selectedId;
 
