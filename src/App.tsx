@@ -1,40 +1,54 @@
 import { useQuery } from "@tanstack/react-query";
 import Navbar from "./components/Navbar/Navbar";
 
-interface OmdbMovie {
+interface OmdbSearchItem {
+  Title: string;
+  Year: string;
+  imdbId: string;
+  type: string;
+  Poster: string;
+}
+
+interface OmdbResponse {
+  Search?: OmdbSearchItem[];
+  totalResults?: string;
+  Response: "True" | "False";
+  Error?: string;
+}
+
+interface OmdbMovieDetail {
   Title: string;
   Year: string;
   Rated: string;
   Runtime: string;
   Genre: string;
   Director: string;
+  Actors: string;
   Plot: string;
   Poster: string;
+  imdbID: string;
   Response: "True" | "False";
   Error?: string;
 }
 
 export default function App() {
-  const API_URL = import.meta.env.VITE_API_URL;
+  const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
+  const BASE_URL =
+    import.meta.env.VITE_OMDB_BASE_URL || "https://www.omdbapi.com/";
 
-  async function fetchMovie(): Promise<OmdbMovie> {
-    if (!API_URL) {
+  function ensureEnvConfig(): { apiKey: string; baseUrl: string } {
+    if (!API_KEY) {
       throw new Error("Missing VITE_API_URL in environment variables");
     }
-    const res = await fetch(API_URL);
-    if (!res.ok) {
-      throw new Error(`Network error: ${res.status}`);
-    }
-    const json: OmdbMovie = await res.json();
-    if (json.Response === "False") {
-      throw new Error(json.Error || "Failed to fetch movie from OMDb");
-    }
+    return { apiKey: API_KEY, baseUrl: BASE_URL };
+  }
 
-    return json;
+  async function fetchMovieList(query: string): Promise<OmdbSearchItem[]> {
+    const { apiKey, baseUrl } = ensureEnvConfig();
   }
 
   const { isPending, error, data } = useQuery<OmdbMovie>({
-    queryKey: ["movie", API_URL],
+    queryKey: ["Title", API_URL],
     queryFn: fetchMovie,
   });
   if (isPending) return <div className="p-6 text-white">Loading...</div>;
@@ -44,6 +58,7 @@ export default function App() {
         An error has occurred: {error.message}
       </div>
     );
+
   return (
     <section className="h-screen overflow-hidden bg-zinc-950 text-white">
       <Navbar />
