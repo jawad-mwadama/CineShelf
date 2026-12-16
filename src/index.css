@@ -4,13 +4,6 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-@layer base {
-  html,
-  body {
-    @apply h-full w-full overflow-hidden;
-  }
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
