@@ -2,7 +2,12 @@ import { Input } from "@base-ui/react/input";
 import { Button } from "@base-ui/react/button";
 import { Search } from "lucide-react";
 
-function Navbar() {
+interface MovieSearch {
+  searchTerm: string;
+  setSearchTerm: React.Dispatch<React.SetStateAction<string>>;
+}
+
+function Navbar({ searchTerm, setSearchTerm }: MovieSearch) {
   return (
     <nav className="flex items-center justify-between p-2">
       <span className="text-xl font-semibold tracking-wide sm:text-2xl md:text-3xl">
@@ -12,6 +17,10 @@ function Navbar() {
       <div className="flex items-center justify-center gap-2 sm:gap-3">
         <Input
           type="Search"
+          value={searchTerm}
+          onChange={(e) => {
+            setSearchTerm(e.target.value);
+          }}
           placeholder="Search movies"
           className="rounded-lg bg-zinc-700 px-2 py-1"
         />

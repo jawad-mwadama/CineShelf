@@ -84,7 +84,8 @@ async function fetchMovieDetails(imdbID: string): Promise<OmdbMovieDetail> {
 
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const searchTerm = "Superman";
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  // const searchTerm = "Superman";
 
   const {
     data: movies,
@@ -108,7 +109,7 @@ export default function App() {
 
   return (
     <section className="min-h-screen bg-zinc-950 text-white">
-      <Navbar />
+      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
       <main className="max-w-8xl space-y-8 p-6">
         {!API_KEY && (
