@@ -85,6 +85,11 @@ async function fetchMovieDetails(imdbID: string): Promise<OmdbMovieDetail> {
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  function handleSearch(e: React.FormEvent<HTMLFormElement>, query: string) {
+    e.preventDefault();
+    setSearchTerm(query.trim());
+  }
   // const searchTerm = "Superman";
 
   const {
@@ -109,7 +114,11 @@ export default function App() {
 
   return (
     <section className="min-h-screen bg-zinc-950 text-white">
-      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      <Navbar
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        onSearch={handleSearch}
+      />
 
       <main className="max-w-8xl space-y-8 p-6">
         {!API_KEY && (
