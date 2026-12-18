@@ -5,7 +5,7 @@ export default function Welcome() {
     <div className="mx-auto flex flex-col items-center justify-center">
       <h2>
         <SplitText
-          text=" Welcome To Cineshelf"
+          text=" Welcome To Cine-shelf"
           className="my-3 text-2xl font-bold md:text-5xl"
         />
       </h2>

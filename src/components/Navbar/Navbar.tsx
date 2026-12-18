@@ -11,8 +11,8 @@ interface MovieSearch {
 function Navbar({ searchTerm, setSearchTerm, onSearch }: MovieSearch) {
   return (
     <nav className="flex items-center justify-between p-2">
-      <span className="text-xl font-semibold tracking-wide sm:text-2xl md:text-3xl">
-        Cineshelf
+      <span className="text-xl font-bold tracking-wide sm:text-2xl md:text-3xl">
+        Cine-shelf
       </span>
 
       <div className="flex items-center justify-center gap-2 sm:gap-3">
