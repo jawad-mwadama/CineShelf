@@ -182,7 +182,7 @@ export default function App() {
               </div>
             )}
             {isListPending && API_KEY && (
-              <p className="text-zinc-400">Loading posters...</p>
+              <p className="text-zinc-400">Loading movie posters...</p>
             )}
             {listError && (
               <p className="text-red-400">
