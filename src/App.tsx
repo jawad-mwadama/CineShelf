@@ -114,7 +114,7 @@ export default function App() {
   });
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-white">
+    <section className="relative min-h-screen bg-zinc-950 text-white">
       <Navbar
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -202,7 +202,7 @@ export default function App() {
                         onClick={() => setSelectedId(movie.imdbID)}
                         className={`group overflow-hidden rounded-lg text-left transition focus:outline-none ${
                           isSelected
-                            ? "ring-2 ring-amber-400"
+                            ? "ring-2 ring-indigo-600"
                             : "hover:scale-[1.02]"
                         }`}
                       >
@@ -219,7 +219,7 @@ export default function App() {
                         )}
 
                         <div className="mt-2">
-                          <h3 className="truncate text-sm font-medium group-hover:text-amber-400">
+                          <h3 className="truncate text-sm font-medium group-hover:text-indigo-600">
                             {movie.Title}
                           </h3>
                           <p className="text-xs text-zinc-500">{movie.Year}</p>
