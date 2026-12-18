@@ -121,117 +121,115 @@ export default function App() {
         onSearch={handleSearch}
       />
 
-      <main className="max-w-8xl space-y-8 p-6">
-        <main className="max-w-8xl space-y-8 p-6">
-          {!searchTerm.trim() ? (
-            <Welcome />
-          ) : (
-            <>
-              {!API_KEY && (
-                <div className="rounded-lg border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
-                  <code>VITE_OMDB_API_KEY</code> is missing. Add it to your{" "}
-                  <code>.env</code> file and restart the dev server.
-                </div>
-              )}
-              {selectedId && (
-                <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(null)}
-                    className="mb-4 text-sm text-zinc-400 hover:text-white"
-                  >
-                    ← Close details
-                  </button>
+      <main className="max-w-8xl space-y-8 p-4 sm:p-6">
+        {!searchTerm.trim() ? (
+          <Welcome />
+        ) : (
+          <>
+            {!API_KEY && (
+              <div className="rounded-lg border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
+                <code>VITE_OMDB_API_KEY</code> is missing. Add it to your{" "}
+                <code>.env</code> file and restart the dev server.
+              </div>
+            )}
+            {selectedId && (
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  className="mb-4 text-sm text-zinc-400 hover:text-white"
+                >
+                  ← Close details
+                </button>
 
-                  {isDetailPending && (
-                    <p className="text-zinc-400">Loading movie details...</p>
-                  )}
+                {isDetailPending && (
+                  <p className="text-zinc-400">Loading movie details...</p>
+                )}
 
-                  {detailError && (
-                    <p className="text-red-400">Error: {detailError.message}</p>
-                  )}
+                {detailError && (
+                  <p className="text-red-400">Error: {detailError.message}</p>
+                )}
 
-                  {selectedMovie && (
-                    <div className="flex flex-col gap-6 sm:flex-row">
-                      {selectedMovie.Poster !== "N/A" && (
-                        <img
-                          src={selectedMovie.Poster}
-                          alt={selectedMovie.Title}
-                          className="w-48 rounded-lg object-cover"
-                        />
-                      )}
-                      <div className="space-y-3">
-                        <h2 className="text-2xl font-bold">
-                          {selectedMovie.Title} ({selectedMovie.Year})
-                        </h2>
-                        <p className="text-sm text-zinc-400">
-                          {selectedMovie.Rated} • {selectedMovie.Genre} •{" "}
-                          {selectedMovie.Runtime}
-                        </p>
-                        <p className="text-sm leading-relaxed text-zinc-200">
-                          {selectedMovie.Plot}
-                        </p>
-                        <p className="text-xs text-zinc-400">
-                          Director: {selectedMovie.Director}
-                        </p>
-                        <p className="text-xs text-zinc-400">
-                          Cast: {selectedMovie.Actors}
-                        </p>
-                      </div>
+                {selectedMovie && (
+                  <div className="flex flex-col gap-6 sm:flex-row">
+                    {selectedMovie.Poster !== "N/A" && (
+                      <img
+                        src={selectedMovie.Poster}
+                        alt={selectedMovie.Title}
+                        className="w-48 rounded-lg object-cover"
+                      />
+                    )}
+                    <div className="space-y-3">
+                      <h2 className="text-2xl font-bold">
+                        {selectedMovie.Title} ({selectedMovie.Year})
+                      </h2>
+                      <p className="text-sm text-zinc-400">
+                        {selectedMovie.Rated} • {selectedMovie.Genre} •{" "}
+                        {selectedMovie.Runtime}
+                      </p>
+                      <p className="text-sm leading-relaxed text-zinc-200">
+                        {selectedMovie.Plot}
+                      </p>
+                      <p className="text-xs text-zinc-400">
+                        Director: {selectedMovie.Director}
+                      </p>
+                      <p className="text-xs text-zinc-400">
+                        Cast: {selectedMovie.Actors}
+                      </p>
                     </div>
-                  )}
-                </div>
-              )}
-              {isListPending && API_KEY && (
-                <p className="text-zinc-400">Loading posters...</p>
-              )}
-              {listError && (
-                <p className="text-red-400">
-                  An error has occurred: {listError.message}
-                </p>
-              )}
-              {movies && (
-                <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
-                  {movies.map((movie) => {
-                    const isSelected = movie.imdbID === selectedId;
+                  </div>
+                )}
+              </div>
+            )}
+            {isListPending && API_KEY && (
+              <p className="text-zinc-400">Loading posters...</p>
+            )}
+            {listError && (
+              <p className="text-red-400">
+                An error has occurred: {listError.message}
+              </p>
+            )}
+            {movies && (
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+                {movies.map((movie) => {
+                  const isSelected = movie.imdbID === selectedId;
 
-                    return (
-                      <button
-                        key={movie.imdbID}
-                        type="button"
-                        onClick={() => setSelectedId(movie.imdbID)}
-                        className={`group overflow-hidden rounded-xl p-2 text-left transition focus:outline-none ${
-                          isSelected
-                            ? "ring-2 ring-amber-500"
-                            : "hover:scale-[1.02]"
-                        }`}
-                      >
-                        {movie.Poster !== "N/A" ? (
-                          <img
-                            src={movie.Poster}
-                            alt={movie.Title}
-                            className="aspect-2/3 w-full rounded-lg bg-zinc-900 object-cover"
-                          />
-                        ) : (
-                          <div className="flex aspect-2/3 w-full items-center justify-center rounded-lg bg-zinc-900 p-4 text-center text-xs text-zinc-500">
-                            No Poster
-                          </div>
-                        )}
-
-                        <div className="mt-2">
-                          <h3 className="truncate text-sm font-medium group-hover:text-amber-500">
-                            {movie.Title}
-                          </h3>
-                          <p className="text-xs text-zinc-500">{movie.Year}</p>
+                  return (
+                    <button
+                      key={movie.imdbID}
+                      type="button"
+                      onClick={() => setSelectedId(movie.imdbID)}
+                      className={`group overflow-hidden rounded-xl p-2 text-left transition focus:outline-none ${
+                        isSelected
+                          ? "ring-2 ring-amber-500"
+                          : "hover:scale-[1.02]"
+                      }`}
+                    >
+                      {movie.Poster !== "N/A" ? (
+                        <img
+                          src={movie.Poster}
+                          alt={movie.Title}
+                          className="aspect-2/3 w-full rounded-lg bg-zinc-900 object-cover"
+                        />
+                      ) : (
+                        <div className="flex aspect-2/3 w-full items-center justify-center rounded-lg bg-zinc-900 p-4 text-center text-xs text-zinc-500">
+                          No Poster
                         </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          )}
-        </main>
+                      )}
+
+                      <div className="mt-2">
+                        <h3 className="truncate text-sm font-medium group-hover:text-amber-500">
+                          {movie.Title}
+                        </h3>
+                        <p className="text-xs text-zinc-500">{movie.Year}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
       </main>
     </section>
   );
