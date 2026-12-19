@@ -48,7 +48,7 @@ CineShelf separates server state from client state.
 
 **TanStack Query**
 
-- Handles movie data fetched from TMDB.
+- Handles movie data fetched from OMDB.
 - Manages caching and background refetching.
 - Handles asynchronous server requests.
 
