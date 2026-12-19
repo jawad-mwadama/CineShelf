@@ -11,7 +11,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       {/* siderays */}
-      <div className="bg-zinc-950">
+      <div className="overflow-hidden bg-zinc-950">
         <SideRays
           rayColor1="#f97316"
           rayColor2="#8b9cff"
