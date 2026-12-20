@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import Navbar from "./components/Navbar/Navbar";
 import Welcome from "./components/Welcome/Welcome";
 
+import MissingApiKey from "./ui/MissingApiKey";
+
 interface OmdbSearchItem {
   Title: string;
   Year: string;
@@ -126,12 +128,7 @@ export default function App() {
           <Welcome />
         ) : (
           <>
-            {!API_KEY && (
-              <div className="rounded-lg border border-red-500/40 bg-red-950/40 p-4 text-sm text-red-300">
-                <code>VITE_OMDB_API_KEY</code> is missing. Add it to your{" "}
-                <code>.env</code> file and restart the dev server.
-              </div>
-            )}
+            {!API_KEY && <MissingApiKey />}
             {selectedId && (
               <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
                 <button
